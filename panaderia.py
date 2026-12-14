@@ -22,211 +22,124 @@ st.set_page_config(
 # ==========================================================
 # PALETA BASADA EN CÍRCULO CROMÁTICO (ANÁLOGA CÁLIDA Y ARMONIOSA)
 # ==========================================================
-# Paleta Repostería Artesanal (Cacao, Terracota Rosada y Caramelo Dorado):
-# Dominante (60%): Cacao suave / Mocha artesanal (#6B443A)
-# Secundaria (30%): Terracota rosado (#8A584C) y Chocolate oscuro cálido (#4E2F28)
-# Acento (10%): Caramelo dorado (#B57338) y Crema vainilla (#F7DFB9)
+# Dominante (60%): Crema/Masa de pan (#FFFDF9)
+# Secundaria (30%): Terracota horneado / Trigo cálido (#E6AF71 / #8C4A32)
+# Acento (10%): Caramelo / Miel Dorado (#D9822B)
 
 st.markdown("""
 <style>
-    /* ==========================================================
-       VARIABLES GLOBALES Y FORZADO DE COLOR BLANCO (#FFFFFF)
-       ========================================================== */
-    :root, .stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
-        --text-color: #FFFFFF !important;
-        --background-color: #6B443A !important;
-        --secondary-background-color: #4E2F28 !important;
-        color: #FFFFFF !important;
+    /* Fondo general suave basado en la masa de trigo */
+    .stApp {
+        background-color: #FFFDF9;
+        color: #3D2B1F;
     }
 
-    html, body, .stApp, .stApp *,
-    [data-testid="stAppViewContainer"] *,
-    [data-testid="stMain"] *,
-    [data-testid="stHeader"] * {
-        color: #FFFFFF !important;
-        -webkit-text-fill-color: #FFFFFF !important;
-        text-shadow: 0px 1px 2px rgba(70, 45, 25, 0.45) !important;
+    /* Barra lateral: Tono terracota elegante y cálido */
+    [data-testid="stSidebar"] {
+        background-color: #5C3322;
     }
 
-    /* Fondo general cálido terracota suave para que todo el texto blanco resalte */
-    .stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
-        background-color: #6B443A !important;
+    [data-testid="stSidebar"] h1, 
+    [data-testid="stSidebar"] h2, 
+    [data-testid="stSidebar"] h3, 
+    [data-testid="stSidebar"] p, 
+    [data-testid="stSidebar"] span, 
+    [data-testid="stSidebar"] label {
+        color: #FAF4EE !important;
     }
 
-    [data-testid="stHeader"] {
-        background-color: rgba(78, 47, 40, 0.95) !important;
+    /* Texto en negro/oscuro dentro de los botones de la barra lateral */
+    [data-testid="stSidebar"] .stButton > button {
+        color: #1A0D00 !important;
+        background-color: #F4E8DC;
+        border: 1px solid #E3CEBC;
+        border-radius: 10px;
+        font-weight: 600;
     }
 
-    /* Barra lateral */
-    [data-testid="stSidebar"], [data-testid="stSidebar"] > div {
-        background-color: #4E2F28 !important;
-        border-right: 1px solid #E8C5B0 !important;
+    [data-testid="stSidebar"] .stButton > button * {
+        color: #1A0D00 !important;
     }
 
-    [data-testid="stSidebar"] * {
-        color: #FFFFFF !important;
-        -webkit-text-fill-color: #FFFFFF !important;
+    /* Títulos: Terracota tostado para contraste de legibilidad */
+    h1, h2, h3 {
+        color: #8C4A32 !important;
     }
 
-    /* Tarjetas de productos y contenedores */
-    [data-testid="stVerticalBlockBorderWrapper"],
-    [data-testid="stVerticalBlockBorderWrapper"] > div {
-        background-color: #8A584C !important;
-        border-color: #E8C5B0 !important;
-        border-radius: 14px !important;
+    /* Texto principal */
+    p, label, .stMarkdown {
+        color: #3D2B1F;
     }
 
-    /* ==========================================================
-       CAJAS DE PRECIOS Y ALERTAS (st.success, st.info, st.warning, st.error)
-       Corrige el fondo verde oscuro donde no se veían los precios
-       ========================================================== */
-    [data-testid="stAlert"],
-    [data-testid="stAlertContainer"],
-    [data-baseweb="notification"],
-    .stAlert,
-    div[role="alert"] {
-        background-color: #B57338 !important;
-        border: 1px solid #F7DFB9 !important;
-        border-radius: 10px !important;
-        color: #FFFFFF !important;
+    /* Tarjetas y contenedores con borde trigo cálido */
+    [data-testid="stVerticalBlockBorderWrapper"] {
+        background-color: #FFFFFF;
+        border: 1px solid #E8D3C0;
+        border-radius: 14px;
+        box-shadow: 0px 3px 8px rgba(140, 74, 50, 0.05);
     }
 
-    [data-testid="stAlert"] *,
-    [data-testid="stAlertContainer"] *,
-    [data-baseweb="notification"] *,
-    .stAlert *,
-    div[role="alert"] * {
-        background-color: transparent !important;
-        color: #FFFFFF !important;
-        -webkit-text-fill-color: #FFFFFF !important;
-        font-weight: 700 !important;
+    /* Botones secundarios (Arena suave) */
+    .stButton > button {
+        background-color: #F4E8DC;
+        color: #5C3322;
+        border: 1px solid #E3CEBC;
+        border-radius: 10px;
+        font-weight: 600;
     }
 
-    /* Cuadro de precio personalizado en color beige */
+    .stButton > button:hover {
+        background-color: #E8D3C0;
+        color: #3D2B1F;
+        border-color: #C89A78;
+    }
+
+    /* Botón principal en Caramelo / Miel Dorado */
+    .stButton > button[kind="primary"] {
+        background-color: #D9822B;
+        color: #FFFFFF;
+        border: none;
+    }
+
+    .stButton > button[kind="primary"]:hover {
+        background-color: #BF6F1F;
+        color: #FFFFFF;
+    }
+
+    /* Mensajes de alerta claros */
+    [data-testid="stAlert"] {
+        border-radius: 10px;
+        border: none !important;
+    }
+
+    .st-emotion-cache-1629p8f, [data-testid="stNotification"] {
+        background-color: #FAF0E6;
+        color: #5C3322;
+    }
+
+    /* Cuadro de precio con tono miel suave */
     .price-box {
-        text-shadow: 0px 1px 3px rgba(60, 35, 20, 0.55) !important;
-        background-color: #B57338 !important;
-        color: #FFFFFF !important;
-        -webkit-text-fill-color: #FFFFFF !important;
+        background-color: #FDF3E7;
+        color: #8C4A32;
         padding: 12px;
         border-radius: 10px;
-        border: 1px solid #F7DFB9;
         font-weight: bold;
-        font-size: 1.1rem;
-        text-align: center;
     }
 
-    /* Botones normales y de la barra lateral */
-    .stButton > button,
-    div.stButton > button,
-    [data-testid="stSidebar"] .stButton > button,
-    [data-testid="stSidebar"] div.stButton > button {
-        background-color: #965D4E !important;
-        color: #FFFFFF !important;
-        -webkit-text-fill-color: #FFFFFF !important;
-        border: 1px solid #E8C5B0 !important;
-        border-radius: 10px !important;
-        font-weight: 600 !important;
-    }
-
-    .stButton > button *,
-    div.stButton > button *,
-    [data-testid="stSidebar"] .stButton > button *,
-    [data-testid="stSidebar"] div.stButton > button * {
-        color: #FFFFFF !important;
-        -webkit-text-fill-color: #FFFFFF !important;
-    }
-
-    .stButton > button:hover,
-    div.stButton > button:hover,
-    [data-testid="stSidebar"] div.stButton > button:hover {
-        background-color: #A86B5B !important;
-        border-color: #FFFFFF !important;
-    }
-
-    /* Botón principal */
-    .stButton > button[kind="primary"],
-    div.stButton > button[kind="primary"] {
-        background-color: #A86B5B !important;
-        border: 1px solid #FFFFFF !important;
-    }
-
-    /* Títulos, textos, párrafos, números y símbolos */
-    h1, h2, h3, h4, h5, h6,
-    p, span, div, label, a, li, td, th, code, pre, small, strong, em,
-    .stMarkdown, [data-testid="stMarkdownContainer"],
-    [data-testid="stCaptionContainer"], [data-testid="stText"] {
-        color: #FFFFFF !important;
-        -webkit-text-fill-color: #FFFFFF !important;
-    }
-
-    /* Separadores */
+    /* Separadores decorativos */
     hr {
-        border-color: #E8C5B0 !important;
+        border-color: #E8D3C0;
     }
 
-    /* Campos de texto, números, selectores y formularios */
-    input, textarea, select,
-    [data-testid="stSelectbox"] div[data-baseweb="select"] > div,
-    [data-testid="stMultiSelect"] div[data-baseweb="select"] > div,
-    [data-testid="stNumberInput"] input,
-    [data-testid="stDateInput"] input,
-    [data-testid="stTextInput"] input,
-    [data-testid="stTextArea"] textarea {
-        background-color: #965D4E !important;
-        border: 1px solid #E8C5B0 !important;
-        color: #FFFFFF !important;
-        -webkit-text-fill-color: #FFFFFF !important;
+    /* Campos de texto de formularios */
+    input, textarea, select {
+        background-color: #FFFFFF !important;
+        border: 1px solid #E3CEBC !important;
+        color: #3D2B1F !important;
         border-radius: 8px !important;
     }
 
-    input::placeholder, textarea::placeholder {
-        color: #FFFFFF !important;
-        -webkit-text-fill-color: #FFFFFF !important;
-        opacity: 0.85 !important;
-    }
-
-    /* Menús desplegables */
-    ul[role="listbox"], ul[role="listbox"] li, div[data-baseweb="popover"] * {
-        background-color: #965D4E !important;
-        color: #FFFFFF !important;
-        -webkit-text-fill-color: #FFFFFF !important;
-    }
-
-    /* Tablas, DataFrames, Métricas y Bloques de Código (Tickets) */
-    [data-testid="stDataFrame"], [data-testid="stDataFrame"] *,
-    [data-testid="stTable"], [data-testid="stTable"] *,
-    table, thead, tbody, tr, th, td,
-    [data-testid="stMetric"], [data-testid="stMetric"] *,
-    [data-testid="stCodeBlock"], [data-testid="stCodeBlock"] *,
-    .token, .token.number, .token.operator, .token.punctuation, .token.string {
-        background-color: #59372F !important;
-        color: #FFFFFF !important;
-        -webkit-text-fill-color: #FFFFFF !important;
-    }
-
-    /* Iconos SVG y símbolos */
-    svg, svg path {
-        fill: #FFFFFF !important;
-        color: #FFFFFF !important;
-    }
-
-
-    /* Refuerzo directo para cajas de precios y campos numéricos de precio */
-    .price-box, .price-box * {
-        background-color: #B57338 !important;
-        color: #FFFFFF !important;
-        -webkit-text-fill-color: #FFFFFF !important;
-    }
-
-    [data-testid="stNumberInput"] input,
-    [data-testid="stNumberInput"] button,
-    [data-testid="stNumberInput"] svg {
-        color: #FFFFFF !important;
-        -webkit-text-fill-color: #FFFFFF !important;
-        fill: #FFFFFF !important;
-    }
-
+    /* Pie de página */
     footer {
         visibility: hidden;
     }
@@ -237,7 +150,7 @@ st.markdown("""
 DB_NAME = "pan_sabor.db"
 
 # Logo de la panadería
-LOGO_PATH = "logo_la_especial.png.jpeg"
+LOGO_PATH = "logo_la_especial.png"
 NOMBRE_PANADERIA = 'Panadería y Pastelería "La Especial"'
 
 
@@ -1293,8 +1206,7 @@ def imprimir_ticket(ticket, titulo="Ticket"):
         <style>
             body {{
                 font-family: Arial, sans-serif;
-                background: #B57338;
-                color: #FFFFFF;
+                background: white;
                 margin: 0;
                 padding: 12px;
             }}
@@ -1305,7 +1217,7 @@ def imprimir_ticket(ticket, titulo="Ticket"):
                 font-size: 12px;
                 line-height: 1.35;
                 white-space: normal;
-                color: #FFFFFF;
+                color: #000;
             }}
             .acciones {{
                 text-align: center;
@@ -1315,7 +1227,7 @@ def imprimir_ticket(ticket, titulo="Ticket"):
                 padding: 9px 18px;
                 border: 0;
                 border-radius: 6px;
-                background: #E9A66F;
+                background: #D9822B;
                 color: white;
                 font-weight: bold;
                 cursor: pointer;
@@ -1331,13 +1243,8 @@ def imprimir_ticket(ticket, titulo="Ticket"):
                 body {{
                     padding: 0;
                 }}
-                body {{
-                    background: #FFFFFF;
-                    color: #000000;
-                }}
                 .ticket {{
                     width: 72mm;
-                    color: #000000;
                 }}
             }}
         </style>
@@ -1606,9 +1513,8 @@ if st.session_state.pagina == "Inicio":
                     producto["descripcion"]
                 )
 
-                st.markdown(
-                    f'<div class="price-box" style="background-color: #B57338 !important; color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important;"><span style="color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important; font-weight: bold !important; text-shadow: 0px 1px 3px rgba(60, 35, 20, 0.55) !important;">${producto["precio"]:,.2f}</span></div>',
-                    unsafe_allow_html=True
+                st.success(
+                    f"${producto['precio']:,.2f}"
                 )
 
                 st.caption(
@@ -1753,9 +1659,8 @@ elif st.session_state.pagina == "Menu":
                             producto["descripcion"]
                         )
 
-                        st.markdown(
-                            f'<div class="price-box" style="background-color: #B57338 !important; color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important;"><span style="color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important; font-weight: bold !important; text-shadow: 0px 1px 3px rgba(60, 35, 20, 0.55) !important;">${producto["precio"]:,.2f}</span></div>',
-                            unsafe_allow_html=True
+                        st.success(
+                            f"${producto['precio']:,.2f}"
                         )
 
                         st.caption(
@@ -1842,9 +1747,8 @@ elif st.session_state.pagina == "Carrito":
 
                 with col1:
 
-                    st.markdown(
-                        f'<span style="color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important; font-weight: 600;">Precio: ${producto["precio"]:,.2f}</span>',
-                        unsafe_allow_html=True
+                    st.write(
+                        f"Precio: ${producto['precio']:,.2f}"
                     )
 
                 with col2:
@@ -1855,9 +1759,8 @@ elif st.session_state.pagina == "Carrito":
 
                 with col3:
 
-                    st.markdown(
-                        f'<span style="color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important; font-weight: 600;">Subtotal: ${producto["total"]:,.2f}</span>',
-                        unsafe_allow_html=True
+                    st.write(
+                        f"Subtotal: ${producto['total']:,.2f}"
                     )
 
                 with col4:
@@ -1906,9 +1809,8 @@ elif st.session_state.pagina == "Carrito":
 
         total = total_carrito()
 
-        st.markdown(
-            f'<div class="price-box" style="background-color: #B57338 !important; color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important; font-size: 1.35rem;"><span style="color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important; font-weight: bold !important; text-shadow: 0px 1px 3px rgba(60, 35, 20, 0.55) !important;">💰 Total: ${total:,.2f}</span></div>',
-            unsafe_allow_html=True
+        st.header(
+            f"💰 Total: ${total:,.2f}"
         )
 
         if st.button(
@@ -1972,16 +1874,16 @@ elif st.session_state.pagina == "Checkout":
 
         for producto in st.session_state.carrito:
 
-            st.markdown(
-                f'<p style="color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important; font-weight: 600;">{producto["cantidad"]} x {producto["nombre"]} = ${producto["total"]:,.2f}</p>',
-                unsafe_allow_html=True
+            st.write(
+                f"{producto['cantidad']} x "
+                f"{producto['nombre']} = "
+                f"${producto['total']:,.2f}"
             )
 
         total = total_carrito()
 
-        st.markdown(
-            f'<div class="price-box" style="background-color: #B57338 !important; color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important; font-size: 1.25rem;"><span style="color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important; font-weight: bold !important; text-shadow: 0px 1px 3px rgba(60, 35, 20, 0.55) !important;">💰 TOTAL A PAGAR: ${total:,.2f}</span></div>',
-            unsafe_allow_html=True
+        st.success(
+            f"💰 TOTAL A PAGAR: ${total:,.2f}"
         )
 
         if st.button(
